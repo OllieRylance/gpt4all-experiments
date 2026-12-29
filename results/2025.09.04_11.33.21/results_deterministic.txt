@@ -1,0 +1,23 @@
+Results for method: deterministic
+Parameters: {'temp': 0.0}
+
+Run 1:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+
+Run 2:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+
+Run 3:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+
+Run 4:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+

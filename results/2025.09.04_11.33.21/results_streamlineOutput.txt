@@ -1,0 +1,15 @@
+Results for method: streamlineOutput
+Parameters: {'max_tokens': 3, 'temp': 0.7}
+
+Run 1:
+I'm not
+
+Run 2:
+I'm happy
+
+Run 3:
+I'm not
+
+Run 4:
+I'm happy
+

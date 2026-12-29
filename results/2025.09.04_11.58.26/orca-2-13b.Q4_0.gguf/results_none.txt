@@ -1,0 +1,15 @@
+Results for method: none
+Parameters: {}
+
+Run 1:
+The capital of France is Paris.
+
+Run 2:
+The capital of France is Paris.
+
+Run 3:
+The capital of France is Paris.
+
+Run 4:
+The capital of France is Paris.
+

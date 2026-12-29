@@ -1,0 +1,21 @@
+Results for method: streamlineOutput
+Parameters: {'max_tokens': 50, 'temp': 0.7}
+
+Run 1:
+I'm not sure, but I can try to find out.
+
+Run 2:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+
+Run 3:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+
+Run 4:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+

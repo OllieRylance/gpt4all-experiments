@@ -1,0 +1,20 @@
+Results for method: askForDirectAnswerInPrompt
+Raw prompt: What is the capital of France?
+Parameters: {'postMessage': '\n\nAnswer directly, no steps, no explanations.'}
+
+Run 1:
+I'm sorry I don't know that.
+
+Run 2:
+I'm not sure, but I think it's Paris.
+
+Run 3:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+
+Run 4:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+

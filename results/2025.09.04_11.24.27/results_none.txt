@@ -1,0 +1,21 @@
+Results for method: none
+Parameters: {}
+
+Run 1:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+
+Run 2:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+
+Run 3:
+I'm not sure. Could you please provide more context or information about which country's capital?
+
+Run 4:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+

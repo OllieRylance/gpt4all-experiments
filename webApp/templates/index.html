@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GPT4All Streaming Web UI</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        #response { white-space: pre-wrap; background: #f4f4f4; padding: 1em; border-radius: 5px; min-height: 2em; }
+        button { padding: 0.5em 1em; }
+    </style>
+</head>
+<body>
+    <h2>GPT4All Streaming Web UI</h2>
+    <form id="promptForm">
+        <input type="text" id="prompt" name="prompt" style="width: 40%;" placeholder="Enter your prompt..." required>
+        <input type="number" id="temp" name="temp" step="0.01" min="0" max="2" value="0.7" style="width: 10%;" placeholder="Temperature">
+        <input type="number" id="max_tokens" name="max_tokens" min="1" max="2048" value="128" style="width: 10%;" placeholder="Max Tokens">
+        <button type="submit">Submit</button>
+    </form>
+    <h3>Response:</h3>
+    <div id="loading" style="display:none; color: #007bff; font-weight: bold;">Loading...</div>
+    <div id="response"></div>
+    <script>
+        document.getElementById('promptForm').onsubmit = function(e) {
+            e.preventDefault();
+            var prompt = document.getElementById('prompt').value;
+            var temp = document.getElementById('temp').value;
+            var max_tokens = document.getElementById('max_tokens').value;
+            var responseDiv = document.getElementById('response');
+            var loadingDiv = document.getElementById('loading');
+            responseDiv.textContent = '';
+            loadingDiv.style.display = 'block';
+            var url = '/stream?prompt=' + encodeURIComponent(prompt) + '&temp=' + encodeURIComponent(temp) + '&max_tokens=' + encodeURIComponent(max_tokens);
+            var eventSource = new EventSource(url);
+            eventSource.onmessage = function(event) {
+                responseDiv.textContent += event.data;
+            };
+            eventSource.onerror = function() {
+                eventSource.close();
+                loadingDiv.style.display = 'none';
+            };
+            eventSource.onopen = function() {
+                loadingDiv.style.display = 'block';
+            };
+            eventSource.addEventListener('end', function() {
+                loadingDiv.style.display = 'none';
+            });
+        };
+    </script>
+
+    <hr>
+    <h3>Previous Prompts</h3>
+    <div id="history">
+        {% if history and history|length > 0 %}
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background:#eee;">
+                    <th style="padding:4px; border:1px solid #ccc;">Datetime</th>
+                    <th style="padding:4px; border:1px solid #ccc;">Prompt</th>
+                    <th style="padding:4px; border:1px solid #ccc;">Temp</th>
+                    <th style="padding:4px; border:1px solid #ccc;">Max Tokens</th>
+                    <th style="padding:4px; border:1px solid #ccc;">Response</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in history %}
+                <tr>
+                    <td style="padding:4px; border:1px solid #ccc;">{{ entry.datetime }}</td>
+                    <td style="padding:4px; border:1px solid #ccc; white-space:pre-wrap;">{{ entry.prompt }}</td>
+                    <td style="padding:4px; border:1px solid #ccc;">{{ entry.temp }}</td>
+                    <td style="padding:4px; border:1px solid #ccc;">{{ entry.max_tokens }}</td>
+                    <td style="padding:4px; border:1px solid #ccc; white-space:pre-wrap; max-width:400px; overflow-x:auto;">{{ entry.response }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No previous prompts found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

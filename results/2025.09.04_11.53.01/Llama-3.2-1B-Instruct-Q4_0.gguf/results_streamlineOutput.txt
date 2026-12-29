@@ -1,0 +1,16 @@
+Results for method: streamlineOutput
+Raw prompt: What is the capital of France?
+Parameters: {'max_tokens': 3, 'temp': 0.7}
+
+Run 1:
+I'm happy
+
+Run 2:
+I'm not
+
+Run 3:
+I'm happy
+
+Run 4:
+I'm happy
+

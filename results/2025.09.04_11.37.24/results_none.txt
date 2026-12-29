@@ -1,0 +1,20 @@
+Results for method: none
+Raw prompt: What is the capital of France?
+Parameters: {}
+
+Run 1:
+I'm not sure. Could you please provide more context or information about what you're looking for?
+
+Run 2:
+I'm not sure, but I can try to find out. Can you give me a hint?
+
+Run 3:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+
+Run 4:
+I'm happy to help you with your question. The capital of France is Paris.
+
+The best answer is PARIS.
+
